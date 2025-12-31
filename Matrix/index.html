@@ -1,0 +1,126 @@
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>Matrix Encryption</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+		html, body {
+			width: 100vw;
+			height: 100vh;
+			overflow: hidden;
+			font-family: 'Arial', sans-serif;
+		}
+		#canvas {
+			display: block;
+			width: 100vw;
+			height: 100vh;
+			background: black;
+		}
+		#decryptBtn {
+			position: fixed;
+			bottom: 40px;
+			left: 50%;
+			transform: translateX(-50%);
+			padding: 16px 40px;
+			font-size: 16px;
+			font-weight: 600;
+			background: rgba(0, 255, 0, 0.1);
+			color: #00ff00;
+			border: 2px solid rgba(0, 255, 0, 0.5);
+			border-radius: 8px;
+			cursor: pointer;
+			backdrop-filter: blur(10px);
+			transition: all 0.3s ease;
+			z-index: 1000;
+			letter-spacing: 1px;
+			box-shadow: 0 4px 20px rgba(0, 255, 0, 0.2);
+		}
+		#decryptBtn:hover {
+			background: rgba(0, 255, 0, 0.2);
+			border-color: rgba(0, 255, 0, 0.8);
+			box-shadow: 0 6px 30px rgba(0, 255, 0, 0.4);
+			transform: translateX(-50%) translateY(-2px);
+		}
+		#decryptBtn:active {
+			transform: translateX(-50%) translateY(0);
+		}
+		#decryptBtn.decrypting {
+			animation: pulse 1s ease-in-out infinite;
+			pointer-events: none;
+		}
+		#decryptBtn.hidden {
+			opacity: 0;
+			pointer-events: none;
+		}
+		@keyframes pulse {
+			0%, 100% { 
+				border-color: rgba(255, 105, 180, 0.5);
+				color: #ff69b4;
+			}
+			50% { 
+				border-color: rgba(255, 105, 180, 1);
+				color: #ff1493;
+				box-shadow: 0 6px 40px rgba(255, 105, 180, 0.6);
+			}
+		}
+		#mensaje {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%) scale(0.5);
+			font-size: 90px;
+			font-weight: bold;
+			color: #ff1493;
+			text-align: center;
+			z-index: 999;
+			opacity: 0;
+			text-shadow: 
+				0 0 10px rgba(255,20,147,0.8), 
+				0 0 20px rgba(255,20,147,0.6),
+				0 0 40px rgba(255,20,147,0.4),
+				0 0 80px rgba(255,20,147,0.2);
+			display: none;
+			transition: all 1s ease;
+			animation: fadeInScale 2s ease forwards;
+		}
+		#mensaje.show {
+			opacity: 1;
+			transform: translate(-50%, -50%) scale(1);
+		}
+		@keyframes fadeInScale {
+			0% {
+				opacity: 0;
+				transform: translate(-50%, -50%) scale(0.5);
+			}
+			100% {
+				opacity: 1;
+				transform: translate(-50%, -50%) scale(1);
+			}
+		}
+		@media (max-width: 768px) {
+			#decryptBtn {
+				padding: 12px 30px;
+				font-size: 14px;
+				bottom: 30px;
+			}
+			#mensaje {
+				font-size: 50px;
+				padding: 0 20px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<canvas id="canvas"></canvas>
+	<button id="decryptBtn">🔓 Descifrar</button>
+	<div id="mensaje"></div>
+	
+	<script src="matrix.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>
